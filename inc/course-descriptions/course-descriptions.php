@@ -9,7 +9,7 @@
  * Aggregate functions and WP actions
  **************************************/
 // API URL.
-define( 'API_MULTICOURSE_URL', 'http://www.bellevuecollege.edu/apis/classes/v1/courses/multiple' );
+define( 'API_MULTICOURSE_URL', 'https://www.bellevuecollege.edu/apis/classes/v1/courses/multiple' );
 
 
 add_shortcode( 'coursedescription', 'coursedescription_func' );  // declare single course shortcode function
@@ -97,6 +97,12 @@ function mayflower_course_html( $data, $show_description = false ) {
 
 		$more = 'View details for ' . $course->subject . ' '
 			. $course->courseNumber;
+
+		// Course data comes from a remote API, so encode it before it reaches the page.
+		$url         = esc_url( $url );
+		$title       = esc_html( $title );
+		$description = wp_kses_post( $description );
+		$more        = esc_html( $more );
 
 		if ( $show_description && 'false' != $show_description ) {
 			return "<h3><a href='$url'>$title</a></h3><p>$description</p><p><a href='$url'>$more</a></p>";
@@ -200,24 +206,27 @@ function get_course_html( $course, $description = null ) {
 	}*/
 	$course_url .= '/' . $course['courseNumber'];
 
+	// Course data comes from a remote API, so encode it before it reaches the page.
+	$course_url = esc_url( $course_url );
+
 	$html .= "<a href='" . $course_url . "''>";
-	$html .= "<span class='course-id'>" . $course_id . '</span>';
-	$html .= " <span class='course-title'>" . $course['title'] . '</span>';
+	$html .= "<span class='course-id'>" . esc_html( $course_id ) . '</span>';
+	$html .= " <span class='course-title'>" . esc_html( $course['title'] ) . '</span>';
 	$html .= "<span class='course-credits'> &#8226; ";
 
 	if ( $course['isVariableCredits'] ) {
-		$html .= 'V1-' . $course['credits'] . " <abbr title='variable credit'>Cr.</abbr>";
+		$html .= 'V1-' . esc_html( $course['credits'] ) . " <abbr title='variable credit'>Cr.</abbr>";
 	} else {
-		$html .= $course['credits'] . " <abbr title='credit(s)'>Cr.</abbr>";
+		$html .= esc_html( $course['credits'] ) . " <abbr title='credit(s)'>Cr.</abbr>";
 	}
 	$html .= '</span>';
 	$html .= '</a>';
 	$html .= '</h5>'; // classHeading
 	if ( $description == 'true' && ! empty( $course['description'] ) ) {
 		// error_log("Not here");
-		$html .= "<p class='class-description'>" . $course['description'] . '</p>';
+		$html .= "<p class='class-description'>" . wp_kses_post( $course['description'] ) . '</p>';
 		$html .= "<p class='class-details-link'>";
-		$html .= "<a href='" . $course_url . "'>View details for " . $course['subject'] . ' ' . $course['courseNumber'] . '</a>';
+		$html .= "<a href='" . $course_url . "'>View details for " . esc_html( $course_id ) . '</a>';
 		$html .= '</p>';
 	}
 		$html .= '</div>'; // classInfo
