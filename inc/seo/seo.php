@@ -70,14 +70,14 @@ echo '<input type="hidden" name="seo_seo_meta_box_nonce" value="'.wp_create_nonc
 
 					// text
 					case 'input':
-						echo '<input type="text" name="'.$field['id'].'" id="'.$field['id'].'" value="'.$meta.'" size="60" />
+						echo '<input type="text" name="' . esc_attr( $field['id'] ) . '" id="' . esc_attr( $field['id'] ) . '" value="' . esc_attr( $meta ) . '" size="60" />
 							<br /><span class="description">'.$field['desc'].'</span>';
 					break;
 
 					case 'text_area':
 
 					case 'textarea':
-					    echo '<textarea name="'.$field['id'].'" id="'.$field['id'].'" cols="58" rows="4">'.$meta.'</textarea>
+					    echo '<textarea name="' . esc_attr( $field['id'] ) . '" id="' . esc_attr( $field['id'] ) . '" cols="58" rows="4">' . esc_textarea( $meta ) . '</textarea>
 					        <br /><span class="description">'.$field['desc'].'</span>';
 					break;
 
